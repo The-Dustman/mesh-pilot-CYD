@@ -40,7 +40,12 @@ jobs:
           c++ -std=c++11 -I src tests/display_scale.cpp -o /tmp/mesh-pilot-display-check
           /tmp/mesh-pilot-display-check
       - name: Build firmware
+        # Protocol fixtures use invented packets and transmit nothing.
         run: pio run -e ${{ matrix.board }}
+      - name: Check passive activity and repeat evidence
+        run: |
+          c++ -std=c++11 -I src tests/activity_rules.cpp -o /tmp/mesh-pilot-activity-check
+          /tmp/mesh-pilot-activity-check
       - name: Save firmware artifacts
         uses: actions/upload-artifact@v4
         with:

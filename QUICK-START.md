@@ -9,9 +9,9 @@ Bluetooth pairing and reconnects automatically while **Auto link** is on.
 
 - **Channel > Write** sends a group message.
 - **Contacts > person > Message > Write** opens a direct conversation.
-- **Manage** adds or edits hashtag/private channels.
-- **Net > Nodes** lists people, repeaters and other discovered nodes.
-- **Setup** shows Heltec battery voltage and storage, brightness, dimming and
+- **Tools > Channels** adds or edits hashtag/private channels.
+- **Watch > All nodes** lists people, repeaters and other discovered nodes.
+- **Tools > Setup** shows Heltec battery voltage and storage, brightness, dimming and
   automatic-link controls. **Clock** sets UTC time offline.
 
 In a conversation, hold the stylus on the text and drag **down for older**
@@ -42,31 +42,31 @@ link alone does not establish a working path through the mesh.
 
 For contact/channel entry details, see [the contact and channel guide](QUICK-START-0.9.md).
 
-To check nearby repeaters, open **Net > Discover > Discover nearby > Scan**.
+To check nearby repeaters, open **Tools > Connection > Discover > Discover nearby > Scan**.
 Wait 30 seconds. A listed reply confirms a direct two-way link at that moment.
 Tap it for signal details. No replies means unconfirmed; hidden or older
 repeaters may not answer. This does not test onward coverage through the mesh.
 
-**Net > Discover > Flood advert > Send flood advert** announces your Heltec's
+**Tools > Connection > Discover > Flood advert > Send flood advert** announces your Heltec's
 identity so others can learn about you. Repeaters may pass it onwards. It does
 not ask for replies, so it cannot confirm coverage. Each action sends once;
 wait one minute before retrying the same action.
 
-**Net** now separates Bluetooth connection, heard radio traffic and confirmed
+**Tools > Connection** now separates Bluetooth connection, heard radio traffic and confirmed
 radio replies, with the age of each observation. **Stats** opens the previous
 counter/settings page. **Sent** keeps recent send outcomes after the temporary
 notice disappears. To inspect a message, hold it still for about 0.7 seconds, then release.
 Short taps do nothing; dragging scrolls.
 Older messages may say their result was not recorded.
 
-To compare locations, choose **Net > Coverage > New test**, tap **Name this
+To compare locations, choose **Tools > Coverage > New test**, tap **Name this
 place**, type a short label and press **Done**, then **Start test**. Wait 30
 seconds. The notebook keeps your latest 12 tests, including inconclusive tests
 with no replies. Tap a test and then a repeater to inspect both signal readings.
 **Again** prepares a new test at the same place. Tests send only when started
 and respect the one-minute retry pause. An interrupted test is marked incomplete.
 
-For antenna comparisons, open **Net > Coverage > Antennas > New**. Set a place,
+For antenna comparisons, open **Tools > Coverage > Antennas > New**. Set a place,
 names for A and B, and one target repeater. Create the comparison, then choose
 **Run stage > Run this stage** with antenna A fitted. Each stage sends three
 requests at least a minute apart; allow about 2 minutes 30 seconds.
@@ -93,7 +93,7 @@ available. No reply is sent for old messages loaded after reconnecting.
 
 The channel's **Reply interval** defaults to 30 seconds and can be changed to
 Off, 5, 10, 15, 30 or 60 seconds. There are no per-sender or hourly limits. It does
-not retry uncertain sends. See **Net > Sent** for outcomes. Your draft is kept separate. Turn it
+not retry uncertain sends. See **Tools > Connection > Sent** for outcomes. Your draft is kept separate. Turn it
 off on the same channel screen; full screen-device restarts turn all bots off.
 The location labels are remembered. A bot reply confirms this device received
 the trigger, not that every node or person received it.
@@ -140,3 +140,19 @@ until it says **Off / fast testing**. Send a fresh `test` for each comparison.
 New requests can use the same text; only relayed copies of the same original
 message are ignored. Wait for the previous reply before sending another request.
 An active interval displays its remaining wait in the channel bot setup screen.
+
+
+The bottom tabs are **Chats**, **Activity**, **Watch** and **Tools**.
+**Activity** shows the latest 32 packets your Heltec actually heard. Tap All to
+cycle filters, Pause to stop the list moving, and a packet to see its route and
+signal readings. Reception continues while paused; older entries can expire.
+It works without internet and sends nothing.
+
+**Watch** shows your Heltec's saved favourites. Tap **All nodes**, select a saved
+node and tap **Fave**. Heard adverts appear with their age; a saved or heard
+node is not necessarily reachable now. Tap a row to open the existing node tools.
+
+On a new outgoing channel message's details, **RF** shows any matching repeats:
+copy count, delay, short relay IDs and signal readings. The latest 16 reports
+survive restarts. Copies are counted only while that send is still being tracked.
+A repeated copy does not confirm that a particular person received it.

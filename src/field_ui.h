@@ -65,6 +65,7 @@ void drawMessageDetail(){
   screen=Screen::MESSAGE_DETAIL;header("Message details");smallButton(224,4,84,26,"All sends");
   auto* result=findSendResult(inspectedTimestamp);
   if(detailHasMessage&&(!detailMessage.outgoing||(result&&(result->direct!=detailMessage.direct||(!result->direct&&result->channel!=detailMessage.channel)||(result->direct&&memcmp(result->peer,detailMessage.peer,6))))))result=nullptr;
+  if(result&&!result->direct)smallButton(164,4,54,26,"RF");
   lcd.setTextColor(TFT_WHITE,BG);lcd.drawString(fieldUtc(inspectedTimestamp)+(result&&result->approximate?" (approx)":""),12,44,1);
   String target=result?String(result->target):detailHasMessage?(detailMessage.direct?fieldKeyName(detailMessage.peer,false):"Channel slot "+String(detailMessage.channel+1)):"Saved send attempt";
   lcd.drawString(target.substring(0,49),12,62,1);

@@ -2,7 +2,7 @@
 
 An independent, open-source, phone-free MeshCore terminal for ESP32 touchscreens.
 
-Current development version: **0.22.0**.
+Current development version: **0.23.0**.
 
 See [quoted channel replies](#quoted-channel-replies-021) and
 [current bot controls and commands](#checkbox-bots-and-command-aliases-020).
@@ -907,7 +907,7 @@ new timestamps can receive new replies. Only incoming messages from another
 radio trigger bots. Old queued history is drained before an enabled bot starts.
 
 MPB5 stores the expanded command-switch mask without expanding alias/reply
-buffers. Readers migrate MPB1–MPB4, keeping locations, custom replies, weather
+buffers. Readers migrate MPB1â€“MPB4, keeping locations, custom replies, weather
 selection and saved intervals. Old `test` gains the `testing` alias unless that
 word already belongs to a custom reply. Wi-Fi preferences, bonds, channels,
 message history and drafts are outside this settings file and are not erased.
@@ -1074,3 +1074,68 @@ all 256 contacts loaded, and the user confirmed calibration, connection and
 correctly aligned channel backgrounds. The original 2.8-inch hardware was not
 flashed. Both board configurations compiled locally; CI also checks both targets.
 No automated RF test messages were sent.
+
+
+## Local radio activity, watched nodes and navigation (0.23)
+
+Four bottom tabs lead to **Chats**, **Activity**, **Watch** and **Tools**.
+Tools groups Connection, Coverage (including antenna comparisons), Contacts,
+Channels, Bots and Setup. Chats keeps Inbox, Contacts and channel paging.
+On Chats and Tools, Heltec and Wi-Fi indicators are separate. Conversations
+retain their bubbles, scrolling, quoting and temporary send feedback.
+
+Activity is a passive feed of the latest 32 raw RX notifications from the
+connected Heltec, in memory for this Bluetooth session. It shows packet type,
+RSSI, SNR and age. Filter All/Text/Adverts/Other, pause the visible list, browse
+Older/Newer, or tap a row for the packet's encoded route IDs. Reception continues
+while paused; the bounded buffer can replace old entries. A detail view copies
+the selected metadata so later packets cannot change it. Unknown versions or
+invalid lengths are labelled without interpreting their routes. For flood packets,
+the path contains accumulated hashes; direct packets contain a remaining route,
+which must not be mistaken for hops travelled. Short hashes do not prove identity.
+The view does not decrypt text or fetch internet observer traffic.
+
+Watch uses the favourites already saved on the Heltec. Choose **All nodes**,
+select a saved node and tap **Fave** to add it. Recently heard adverts sort first;
+others say reach is unknown. Tap a watched node for the existing detail, status,
+path and messaging tools. A heard advert is historical evidence, not an online
+indicator. Watching sends no probes and does not change repeater behaviour.
+
+For a new outgoing channel message, open its details (hold still, then release)
+and tap **RF**. Matching encrypted payloads record additional received copies
+after the first confirmation, with first-repeat delay and up to four last-relay
+hash IDs, best local RSSI/SNR per ID and the latest flood path length for that ID.
+Signal maxima can come from different copies. Hashes can collide; copy counts
+and distinct hashes must not be presented as distinct verified repeaters or
+recipient delivery. Collection lasts while that original tracker is retained
+(up to three minutes; a subsequent send may reuse it earlier). Direct messages
+retain their recipient ACK reports.
+
+The latest 16 channel-repeat reports are saved per Heltec in a separate bounded,
+checksummed `.rf` file, written via a temporary file and atomic rename. It contains
+no channel keys or message text. Existing journals, send results, settings,
+calibration, BLE bonds and Wi-Fi credentials keep their formats. The newest
+unsaved readings may be lost if power is removed before the next three-second
+save. A save failure is shown on the RF detail screen.
+
+Everything above works with Wi-Fi off. Weather still needs internet and retains
+its existing cache behaviour. This update adds no map, online feed, remote
+administration or scheduled RF transmissions.
+
+Validation includes boot fixtures for packet parsing, bounded history, repeat
+aggregation/serialization and tab/filter/detail/watch navigation. The new host
+test runs in both firmware build jobs. **PILOTTEST** checks an isolated invented
+report file and corruption detection; **PILOT?** prints only counts, storage state
+and memory use. Neither diagnostic sends RF packets.
+
+
+### 0.23 validation
+
+Both board configurations compiled locally. The ESP32-035 update was installed
+app-only, with its flash hash verified, retaining the existing calibrated touch
+and bonded radio. Startup parsing/navigation/gesture fixtures passed; the
+Heltec reconnected with Wi-Fi disabled and all 256 contacts loaded. Isolated
+reception-file round-trip/corruption checks and existing read-marker/draft
+storage checks passed. No automated RF test messages were sent. New live RF
+reports still need a real matching repeat; visual/touch feedback from the user
+is pending.
