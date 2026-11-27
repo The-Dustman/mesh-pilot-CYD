@@ -2,7 +2,7 @@
 
 An independent, open-source, phone-free MeshCore terminal for ESP32 touchscreens.
 
-Current development version: **0.21.1**.
+Current development version: **0.22.0**.
 
 See [quoted channel replies](#quoted-channel-replies-021) and
 [current bot controls and commands](#checkbox-bots-and-command-aliases-020).
@@ -13,8 +13,9 @@ Start with [the short user guide](QUICK-START.md).
 Public source: https://github.com/chrisraynerd/mesh-pilot
 Licence: MIT; dependency notices are listed in THIRD_PARTY.md.
 
-Independent touchscreen MeshCore messenger for the LCDWiki E32R28T
-(ESP32-WROOM-32E N4, 4 MB flash, ILI9341V and XPT2046 resistive touch).
+Independent touchscreen MeshCore messenger supporting the LCDWiki E32R28T
+(2.8-inch ILI9341V / XPT2046) and ESP32-035
+(3.5-inch ST7796 / XPT2046), both with 4 MB flash.
 No WADAMESH code is used. The Heltec remains on its MeshCore companion firmware.
 
 ## Connecting and messaging
@@ -1024,3 +1025,52 @@ including the new touch-cluster cases and existing hold/scroll checks. The bonde
 Heltec and saved Wi-Fi reconnected and all 256 contacts loaded. No RF test
 messages were sent. Physical verification of Reply/keyboard responsiveness
 remains pending.
+
+
+## ESP32-035 3.5-inch support (0.22)
+
+The `esp32_035` build supports the ST7796/XPT2046 resistive-touch ESP32-035.
+The established interface fills the 480 x 320 landscape panel: graphics, text,
+icons and message strips scale together from the logical 320 x 240 layout.
+Touch calibration maps the three on-screen targets back to that logical space,
+so existing button areas and hold/drag gestures stay consistent.
+
+The display and touch controller share the TFT library's HSPI instance on
+MOSI 13, MISO 12 and SCLK 14, with separate CS pins 15 and 33. Backlight PWM
+uses GPIO 27. The original E32R28T build retains its original display driver,
+backlight pin and separate touch bus. Hardware references:
+[ESP32-035 board guide](https://github.com/Novice130/ESP32-035-CYD-3.5-display),
+[Sunton board definition](https://github.com/rzeldent/platformio-espressif32-sunton/blob/main/esp32-3248S035R.json).
+
+Build the appropriate target on Windows:
+
+```powershell
+.\build.ps1 -Board esp32_035
+.\build.ps1 -Board e32r28t
+```
+
+Add `-Upload` to install that target over USB. The default remains `e32r28t` for
+existing 2.8-inch users; choose `esp32_035` explicitly for the larger board.
+On other systems use `pio run -e esp32_035` or `pio run -e e32r28t`. CI builds
+both targets and saves separate artifacts. A first installation needs matching
+bootloader/partitions and the app; subsequent app-only updates at 0x10000 retain
+Mesh Pilot calibration, bonds, preferences and journals.
+
+Rendering uses text tiles of at most eight logical rows and a 480-pixel output
+row, alongside the existing chat strips. A full 480 x 320 framebuffer is not
+allocated. A native-coordinate scope prevents the TFT library's virtual drawing
+callbacks from scaling already-scaled shapes a second time. Scope nesting and
+restoration, display boundaries, negative clipping edges and pixel coverage are
+checked at startup and in host tests. The 2.8-inch path uses native drawing.
+
+### 0.22 device verification
+
+The final ESP32-035 app is 1,507,312 bytes; SHA-256:
+`1ee8af2520a4ee2f0e0a320ec1a8106eed5c9c3cbab519e9cf61e4ae67d365ae`.
+The connected 3.5-inch board received a fresh full installation as requested,
+without backing up its previous firmware. A subsequent app-only correction
+kept the newly completed calibration and Heltec pairing. Startup checks passed,
+all 256 contacts loaded, and the user confirmed calibration, connection and
+correctly aligned channel backgrounds. The original 2.8-inch hardware was not
+flashed. Both board configurations compiled locally; CI also checks both targets.
+No automated RF test messages were sent.

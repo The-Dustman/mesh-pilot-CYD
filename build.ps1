@@ -1,4 +1,4 @@
-param([switch]$Upload)
+param([switch]$Upload,[ValidateSet('e32r28t','esp32_035')][string]$Board = 'e32r28t')
 $ErrorActionPreference = 'Stop'
 $taskRoot = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $createdAlias = $false
@@ -15,7 +15,7 @@ try {
         $createdAlias = $true
     }
     $env:PLATFORMIO_CORE_DIR = 'R:\work\platformio'
-    $buildArgs = @('-m', 'platformio', 'run', '--project-dir', 'R:\outputs\cyd-mesh-terminal')
+    $buildArgs = @('-m', 'platformio', 'run', '--project-dir', 'R:\outputs\cyd-mesh-terminal', '-e', $Board)
     if ($Upload) { $buildArgs += @('--target', 'upload') }
     & 'R:\work\venv\Scripts\python.exe' @buildArgs
     if ($LASTEXITCODE -ne 0) { throw 'Build or upload failed.' }

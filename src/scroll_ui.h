@@ -75,7 +75,7 @@ void paintTimeline(){
   if(chatCanvasReady){chatCanvas.setTextSize(1);chatCanvas.setTextDatum(TL_DATUM);
     for(int top=0;top<CHAT_HEIGHT;top+=chatBandHeight){chatCanvas.fillSprite(BG);
       for(const auto& b:timelineBubbles){int y=padding+b.top-chatPosition.offset-top;if(y+b.height<=0||y>=chatBandHeight)continue;drawBubble(chatCanvas,b,y);}
-      if(timelineBubbles.empty()){chatCanvas.setTextColor(TFT_WHITE,BG);chatCanvas.drawString("No messages yet.",0,12-top,2);}chatCanvas.pushSprite(CHAT_X,CHAT_Y+top);}
+      if(timelineBubbles.empty()){chatCanvas.setTextColor(TFT_WHITE,BG);chatCanvas.drawString("No messages yet.",0,12-top,2);}lcd.pushLogicalSprite(chatCanvas,CHAT_X,CHAT_Y+top);}
   }else {lcd.fillRect(CHAT_X,CHAT_Y,CHAT_WIDTH,CHAT_HEIGHT,BG);lcd.setTextColor(TFT_WHITE,BG);lcd.drawString("Low display memory. Reopen chat.",CHAT_X,CHAT_Y+20,2);}
   lcd.fillRect(311,CHAT_Y,3,CHAT_HEIGHT,BG);if(chatPosition.maximum()>0){int thumb=max(10,CHAT_HEIGHT*CHAT_HEIGHT/chatPosition.height);int top=chatPosition.offset*(CHAT_HEIGHT-thumb)/chatPosition.maximum();lcd.fillRect(311,CHAT_Y+top,3,thumb,ACCENT);}chatLastPaint=millis();
 }

@@ -9,6 +9,9 @@ permissions:
 jobs:
   esp32:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        board: [e32r28t, esp32_035]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,13 +35,17 @@ jobs:
         run: |
           c++ -std=c++11 -I src tests/reply_rules.cpp -o /tmp/mesh-pilot-reply-check
           /tmp/mesh-pilot-reply-check
-      - name: Build E32R28T firmware
-        run: pio run
+      - name: Check display coordinate scaling
+        run: |
+          c++ -std=c++11 -I src tests/display_scale.cpp -o /tmp/mesh-pilot-display-check
+          /tmp/mesh-pilot-display-check
+      - name: Build firmware
+        run: pio run -e ${{ matrix.board }}
       - name: Save firmware artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: mesh-pilot-e32r28t
+          name: mesh-pilot-${{ matrix.board }}
           path: |
-            .pio/build/e32r28t/firmware.bin
-            .pio/build/e32r28t/bootloader.bin
-            .pio/build/e32r28t/partitions.bin
+            .pio/build/${{ matrix.board }}/firmware.bin
+            .pio/build/${{ matrix.board }}/bootloader.bin
+            .pio/build/${{ matrix.board }}/partitions.bin

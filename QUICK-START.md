@@ -1,5 +1,9 @@
 # Mesh Pilot
 
+For a new display, complete its three-cross touch calibration, then scan for
+your Heltec and enter its Bluetooth PIN on the display. The 3.5-inch ESP32-035
+uses the `esp32_035` firmware; the 2.8-inch LCDWiki uses `e32r28t`.
+
 Keep the Heltec powered and disconnect the phone app. Mesh Pilot remembers its
 Bluetooth pairing and reconnects automatically while **Auto link** is on.
 
