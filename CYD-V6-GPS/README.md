@@ -13,8 +13,4 @@ An independently maintained CYD adaptation of [Mesh Pilot by Chris Raynerd](http
 
 The V6 package is being revised for public distribution. Do not upload or install the earlier development package. The intended distribution includes `CYD-V6-GPS.zip`, both display firmware binaries, the Windows launcher, Python flasher and tests, `source.zip`, checksums, release instructions and license notices. Do not flash until the complete package is available.
 
-## Important limitations
-
-The V6 package targets a 4 MB classic ESP32 CYD with resistive touch, not an ESP32-S3 or Heltec. PlatformIO is required by the supplied Windows launcher. The partition migration removes the second app slot; retain the full flash backup. GPS features require a compatible companion radio. The public firmware package is pending removal of development-specific reporting channel names. Location sharing must remain disabled by default, and reporting destinations must be explicitly configured before use. Channel credentials are not distributed. Location reports may contain sensitive information.
-
-The supplied release notes report successful compilation of both profiles and ILI9341 startup verification. Visual display/touch checks, live GPS integration and actual channel reception remain separate acceptance checks. See the supplied `README.txt` after upload for full instructions and limitations.
+COMING SOON!!
