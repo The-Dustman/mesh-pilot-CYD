@@ -27,8 +27,14 @@ boards, or the companion radio itself.
 ##Suggested Parts List
 
 https://a.co/d/0bYylucG LiPo Battery Module, USB-C Rechargeable 1200mAh, 3.3V 5V USB Output
+
+
 https://www.aliexpress.us/item/3256807545460982.html 2.8" ESP32-2432S028R ESP32 Display ILI9341 Resistive Touchscreen TFT LCD Module ESP-WROOM-32 Development Board or Acrylic Case
+
+
 https://www.aliexpress.us/item/3256807908323566.html  ESP32 S3 LoRa Meshtastic LoRa Module SX1262 868MHz 915MHz Antenna XIAO ESP32S3 for Meshtastic LoRa Starter Kit, LoRaWAN, WiFi, B
+
+
 Your antenna of choice.
 
 ## Install on Windows
