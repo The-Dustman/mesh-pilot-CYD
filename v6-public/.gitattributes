@@ -1,0 +1,4 @@
+# Preserve release checksums and upstream license bytes on every platform.
+* -text
+licenses/** -whitespace
+LovyanGFX-license.txt -whitespace

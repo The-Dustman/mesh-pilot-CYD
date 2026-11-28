@@ -4,6 +4,10 @@ An independent, open-source, phone-free MeshCore terminal for ESP32 touchscreens
 
 Current development version: **0.23.0**.
 
+The separately maintained [CYD V6 public GPS package](v6-public/README.md)
+includes both CYD display variants, opt-in GPS reporting and its own source,
+flasher, validation reports and attribution. It is a distinct V6 snapshot.
+
 See [quoted channel replies](#quoted-channel-replies-021) and
 [current bot controls and commands](#checkbox-bots-and-command-aliases-020).
 Versioned sections below also document earlier behavior.

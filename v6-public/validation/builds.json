@@ -1,0 +1,25 @@
+{
+  "version": "0.22.1-public",
+  "platform": "espressif32@6.10.0",
+  "framework": "Arduino-ESP32 2.0.17",
+  "compiler": "Xtensa ESP32 GCC 8.4.0",
+  "images": [
+    {
+      "environment": "cyd_ili9341_fix",
+      "file": "meshpilot-ili9341.bin",
+      "bytes": 1604384,
+      "sha256": "7b27bc153a499504094b2c84717bbe97ced1bf5c78824172912819b27bc07951",
+      "status": "built",
+      "build_stamp_header": "#pragma once\n#define BUILD_UNIX_TIME 1795846992u"
+    },
+    {
+      "environment": "cyd_st7789_fix",
+      "file": "meshpilot-st7789.bin",
+      "bytes": 1604384,
+      "sha256": "d50a40ebe183aceefd1d0a4f6dd612709da5eec636b4987c41a2b028c7a4037b",
+      "status": "built",
+      "build_stamp_header": "#pragma once\n#define BUILD_UNIX_TIME 1795846970u"
+    }
+  ],
+  "physical_validation": "not performed for this public revision"
+}

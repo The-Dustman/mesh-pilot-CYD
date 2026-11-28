@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "tests": [
+    {
+      "name": "bot_rules.cpp",
+      "status": "passed",
+      "output": "Bot trigger and limits passed"
+    },
+    {
+      "name": "core_rules.cpp",
+      "status": "passed",
+      "output": "All portable core fixtures passed"
+    },
+    {
+      "name": "gps_channels.cpp",
+      "status": "passed",
+      "output": "GPS destinations: independent selection, reboot-off persistence, changed/missing-channel guards and live reply validation passed"
+    },
+    {
+      "name": "gps_rules.cpp",
+      "status": "passed",
+      "output": "GPS telemetry, diagnostics, movement timing and rollover passed"
+    },
+    {
+      "name": "hold_button.cpp",
+      "status": "passed",
+      "output": "BOOT hold: threshold, one-shot, release reset and timer wrap passed"
+    },
+    {
+      "name": "reply_rules.cpp",
+      "status": "passed",
+      "output": "Quoted replies, bounds and newline decoding passed"
+    },
+    {
+      "name": "scroll_gestures.cpp",
+      "status": "passed",
+      "output": "Scroll position / hold-versus-drag fixtures passed"
+    },
+    {
+      "name": "weather_rules.cpp",
+      "status": "passed",
+      "output": "Weather matching, bounds and cache labels passed"
+    },
+    {
+      "name": "test_flasher.py",
+      "status": "passed",
+      "output": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.841s\n\nOK"
+    },
+    {
+      "name": "test_release_audit.py",
+      "status": "passed",
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.029s\n\nOK"
+    }
+  ]
+}

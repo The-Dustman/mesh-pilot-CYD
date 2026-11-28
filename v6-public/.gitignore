@@ -1,0 +1,12 @@
+.pio/
+__pycache__/
+*.pyc
+backups/
+*.partial
+*.elf
+*.map
+.env
+.env.*
+*-original.bin
+startup.txt
+test-results-local.json

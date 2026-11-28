@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "findings": [],
+  "scope": "Loose files and recursively expanded ZIP entries; heuristic rules and supplied local deny policy."
+}

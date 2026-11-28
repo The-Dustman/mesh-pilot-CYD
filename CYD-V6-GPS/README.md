@@ -1,16 +1,20 @@
-# CYD V6 GPS — Mesh Pilot 0.22.0
+# CYD V6 public GPS adaptation — 0.22.1-public
 
-An independently maintained CYD adaptation of [Mesh Pilot by Chris Raynerd](https://github.com/chrisraynerd/mesh-pilot). The original project and contributors provide the foundation for this work. The application retains the original MIT license and copyright; dependencies retain their own licenses and notices. This is not an official Mesh Pilot or MeshCore release.
+The complete local review package is in [v6-public](../v6-public/README.md),
+including separate ILI9341/ST7789 firmware, source, the guarded Windows flasher,
+checksums, regression reports, dependency notices and installation instructions.
+The [device photo](../v6-public/cyd-devices.png) accompanies that README.
 
-## V6 features
+This is a separately maintained adaptation of
+[Mesh Pilot by Chris Raynerd](https://github.com/chrisraynerd/mesh-pilot).
+The original MIT copyright and license are preserved. Dependencies retain their
+own notices; see [modification attribution](../v6-public/MODIFICATIONS.md).
+It is not an official Mesh Pilot or MeshCore release.
 
-- Classic ESP32 CYD support with separate ILI9341 and ST7789 display profiles.
-- GPS telemetry and clock synchronization through a compatible MeshCore companion radio (not a directly wired GPS module).
-- Opt-in breadcrumb and wardriving reports, with local report logs.
-- Windows/PlatformIO flasher with firmware checksum verification, full flash backup and guarded partition migration.
+Breadcrumb and wardriving modes independently select existing radio channels.
+Both destinations start unassigned and sharing requires explicit opt-in after
+boot or reconnection. GPS comes from a compatible MeshCore companion radio.
 
-## Distribution status
-
-The V6 package is being revised for public distribution. Do not upload or install the earlier development package. The intended distribution includes `CYD-V6-GPS.zip`, both display firmware binaries, the Windows launcher, Python flasher and tests, `source.zip`, checksums, release instructions and license notices. Do not flash until the complete package is available.
-
-COMING SOON!!
+The V6 snapshot is separate from the repository root's newer upstream source.
+See [validation and hardware acceptance limits](../v6-public/VALIDATION.md).
+This package is prepared for maintainer review; publication is a separate step.
